@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Rutina Personalizada - GymFit</title>
+    <style>
+        /* Estilos básicos para el formulario */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .checkbox-group label {
+            display: inline;
+            font-weight: normal;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .required {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏋️ Solicitud de Rutina Personalizada</h1>
+        <p class="subtitle">Completa el formulario para recibir tu plan de entrenamiento ideal</p>
+        
+        <!-- 
+            Elemento <form>: Define el inicio del formulario
+            - action: especifica la URL donde se enviarán los datos (aquí usamos un ejemplo)
+            - method: define el método HTTP (POST es más seguro para datos sensibles)
+        -->
+        <form action="https://formsubmit.co/tu-email@ejemplo.com" method="POST">
+            
+            <!-- Campo de texto para el nombre completo -->
+            <!-- 
+                <label>: Etiqueta asociada al campo de entrada
+                <input type="text">: Campo de entrada de texto simple
+                - required: hace que el campo sea obligatorio
+                - placeholder: texto de ayuda que aparece dentro del campo
+            -->
+            <label for="nombre">
+                Nombre Completo <span class="required">*</span>
+            </label>
+            <input 
+                type="text" 
+                id="nombre" 
+                name="nombre" 
+                placeholder="Ej: Juan Pérez García" 
+                required
+            >
+            
+            <!-- Campo de correo electrónico -->
+            <!-- 
+                <input type="email">: Valida automáticamente que sea un email válido
+            -->
+            <label for="email">
+                Correo Electrónico <span class="required">*</span>
+            </label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="ejemplo@correo.com" 
+                required
+            >
+            
+            <!-- Campo de teléfono -->
+            <!-- 
+                <input type="tel">: Campo optimizado para números telefónicos
+            -->
+            <label for="telefono">
+                Teléfono <span class="required">*</span>
+            </label>
+            <input 
+                type="tel" 
+                id="telefono" 
+                name="telefono" 
+                placeholder="2281234567" 
+                required
+            >
+            
+            <!-- Campo numérico para la edad -->
+            <!-- 
+                <input type="number">: Permite solo valores numéricos
+                - min: valor mínimo permitido
+                - max: valor máximo permitido
+            -->
+            <label for="edad">
+                Edad <span class="required">*</span>
+            </label>
+            <input 
+                type="number" 
+                id="edad" 
+                name="edad" 
+                min="16" 
+                max="80" 
+                placeholder="Ej: 25" 
+                required
+            >
+            
+            <!-- Lista desplegable (select) -->
+            <!-- 
+                <select>: Crea un menú desplegable con opciones predefinidas
+                <option>: Cada opción dentro del menú
+            -->
+            <label for="nivel">
+                Nivel de Experiencia <span class="required">*</span>
+            </label>
+            <select id="nivel" name="nivel" required>
+                <option value="">-- Selecciona tu nivel --</option>
+                <option value="principiante">Principiante (0-6 meses)</option>
+                <option value="intermedio">Intermedio (6 meses - 2 años)</option>
+                <option value="avanzado">Avanzado (2+ años)</option>
+                <option value="profesional">Profesional/Competidor</option>
+            </select>
+            
+            <!-- Campo de fecha -->
+            <!-- 
+                <input type="date">: Selector de fecha con calendario
+            -->
+            <label for="fecha_inicio">
+                Fecha Deseada para Iniciar <span class="required">*</span>
+            </label>
+            <input 
+                type="date" 
+                id="fecha_inicio" 
+                name="fecha_inicio" 
+                required
+            >
+            
+            <!-- Área de texto -->
+            <!-- 
+                <textarea>: Campo de texto multilínea para respuestas largas
+                - rows: número de filas visibles
+            -->
+            <label for="objetivo">
+                Objetivo Principal <span class="required">*</span>
+            </label>
+            <textarea 
+                id="objetivo" 
+                name="objetivo" 
+                rows="4" 
+                placeholder="Describe tu objetivo: aumentar masa muscular, perder peso, mejorar resistencia, etc." 
+                required
+            ></textarea>
+            
+            <!-- Checkbox para condiciones médicas -->
+            <div class="checkbox-group">
+                <input 
+                    type="checkbox" 
+                    id="condiciones" 
+                    name="condiciones"
+                >
+                <label for="condiciones">
+                    Tengo condiciones médicas o lesiones que debo reportar
+                </label>
+            </div>
+            
+            <!-- Checkbox para términos y condiciones -->
+            <div class="checkbox-group">
+                <input 
+                    type="checkbox" 
+                    id="terminos" 
+                    name="terminos" 
+                    required
+                >
+                <label for="terminos">
+                    Acepto los términos y condiciones <span class="required">*</span>
+                </label>
+            </div>
+            
+            <!-- Botón de envío -->
+            <!-- 
+                <button type="submit">: Botón que envía el formulario
+            -->
+            <button type="submit">
+                📩 Solicitar Rutina Personalizada
+            </button>
+        </form>
+    </div>
+</body>
+</html>
